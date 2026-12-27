@@ -1,0 +1,22 @@
+spring:
+  mail:
+    host: smtp.yandex.ru
+    port: 465
+    username: alescha03@yandex.ru
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.ssl.enable: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      groupId: notification-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.module5.notification_service.dto.UserEvent
+        spring.json.trusted.packages: com.github.AlexeyKlimanov.dto, com.module5.notification-service.*
